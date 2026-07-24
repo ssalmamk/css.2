@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html land="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>css</title>
+</head>
+
+<body>
+<img src="test.jpg" class="fade">
+<br><br>
+
+<button class="btn">Hover to Blink</button>
+<br><br>
+
+<div class="container">
+    <div class="top"></div>
+    <div class="bottom"></div>
+
+</div>
+
+
+
+
+
+<style>
+    .fade{
+        width: 300px;
+        opacity: 1;
+        transition: opacity 1s; /*faddes gradual in 1s*/
+
+
+}
+.fade:hover{ /* when the mouse stands on it*/
+    opacity: 0.2;
+}
+
+
+
+
+.btn{
+    width: 200px;
+    height: 40px;
+    border: 2px solid rgb(28, 110, 193);
+    border-radius: 20px;
+    background-color: lightpink;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+
+.btn:hover{
+    background-color: lightskyblue;
+    box-shadow: 0 0 20px blueviolet; 
+    box-shadow: 0 0 30px blueviolet; 
+    box-shadow: 0 0 40px blueviolet;
+
+}
+
+
+.container{
+    display: flex;
+    gap: 20px;
+    position: relative;
+    width: 200px;
+    height: 200px;
+
+}
+
+.top,.bottom{
+position:absolute;
+width: 100px;
+height: 50px;
+}
+
+
+
+
+
+
+
+
+
+
+.top{
+    position: relative;
+    width: 100px;
+    height: 50px;
+    top: 100px;
+    border-radius: 0 0 100px 100px;
+    background: conic-gradient(yellow,orange,green);
+    animation: topShow 2s infinite; 
+
+}
+.bottom{
+    position: relative;
+    width: 100px;
+    height: 50px;
+    top: 100px;
+     border-radius:100px 100px 0 0 ;
+    background: conic-gradient(red,purple,blue);
+    animation: bottomShow 2s infinite;
+    
+}
+
+@keyframes topShow{
+
+    0%,49%{
+
+        opacity:1;
+
+    }
+
+    50%,100%{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes bottomShow{
+
+    0%,49%{
+
+        opacity:0;
+
+    }
+
+    50%,100%{
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+</style>
+
+
+<script>
+
+let flips = 0;
+
+const topHalf = document.querySelector(".top");
+const bottomHalf = document.querySelector(".bottom");
+
+const timer = setInterval(() => {
+
+    flips++;
+
+    if (flips == 10) {
+
+        clearInterval(timer);
+
+        topHalf.style.animation = "none";
+        bottomHalf.style.animation = "none";
+
+        topHalf.style.opacity = "1";
+        bottomHalf.style.opacity = "1";
+
+        topHalf.style.height= "100px";
+        bottomHalf.style.height= "100px";
+
+        topHalf.style.borderRadius= "50%";
+        bottomHalf.style.borderRadius= "50%";
+
+
+
+
+
+
+
+
+    }
+
+}, 1000);
+
+
+
+    
+</script>
+
+
+
+
+
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
